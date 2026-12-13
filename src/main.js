@@ -9,8 +9,8 @@ import { CaptureManager } from "./capture.js";
 export class LiveDashboard {
 	/**
 	 * @param {Object} config
-	 * @param {() => Promise<Record<keyof Sensors, number>>} config.capture
-	 * @param {number} config.interval
+	 * @param {() => Promise<Record<keyof Sensors, number>>} [config.capture]
+	 * @param {number} [config.interval]
 	 * @param {number[]} config.timestamps
 	 * @param {Record<keyof Sensors, { data: number[], label: string, color: string }>} config.sensors
 	 */
@@ -32,7 +32,9 @@ export class LiveDashboard {
 	 * Starts a capture loop
 	 */
 	async loop() {
-		this.captureManager.loop(this.config.capture, this.config.interval);
+		if (!this.config.capture) return null;
+		const interval = (this.config.interval != null) ? this.config.interval : 500;
+		this.captureManager.loop(this.config.capture, interval);
 	}
 
 	/**
