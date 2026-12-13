@@ -19,6 +19,17 @@ export function createViewPresets(xAxisData, listeners, rangeUpdateHandler) {
 	const container = document.createElement("div");
 	container.classList.add("ldb-graph-presets-container");
 
+	const fullBtn = document.createElement("button");
+	fullBtn.classList.add("ldb-graph-presets-button");
+	fullBtn.textContent = "Full";
+	fullBtn.addEventListener("click", () => {
+		rangeUpdateHandler({
+			min: xAxisData[0],
+			max: xAxisData[xAxisData.length - 1]
+		});
+	});
+	container.appendChild(fullBtn);
+
 	for (const { label, range } of defaultPresets) {
 		const element = document.createElement("button");
 		element.classList.add("ldb-graph-presets-button");
