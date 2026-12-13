@@ -1,0 +1,59 @@
+@import "https://cdn.jsdelivr.net/npm/uplot@1.6.31/dist/uPlot.min.css";
+
+.ldb-container {
+	display: flex;
+	flex-direction: column;
+	font: 1em system-ui;
+	padding: 1em;
+	box-sizing: border-box;
+}
+
+.ldb-graph-toolbar {
+	display: flex;
+}
+
+.ldb-graph-range {
+	border-radius: 0.2em;
+	border: 1px solid #ddd;
+	margin: 0 1em;
+}
+.ldb-graph-range {
+	font-size: 1em;
+	padding: 0.5em 2em;
+}
+
+.ldb-graph-presets-container {
+	margin: 0 1em 0 auto;
+}
+.ldb-graph-presets-button {
+	height: 100%;
+}
+
+.ldb-graph-live-button {
+	margin: 0 1em;
+}
+
+.ldb-graph-live-button, .ldb-graph-presets-button {
+	background: white;
+	border: 1px solid #ddd;
+	border-radius: 0.5em;
+	padding: 1em;
+}
+
+.ldb-graph {
+	flex: 1;
+	min-height: 0;
+}
+
+.u-over, .uplot {
+	touch-action: none;
+}
+.u-over {
+	cursor: move;
+}
+.u-axis {
+	cursor: ew-resize;
+}
+.u-axis ~ .u-axis {
+	cursor: ns-resize;
+}

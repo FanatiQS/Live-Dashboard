@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>System Monitor - Live Dashboard Example</title>
+	<style>
+		html,body,#dashboard {
+			margin: 0;
+			height: 100%;
+		}
+	</style>
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<div id="dashboard"></div>
+	<script type="module">
+		import { LiveDashboard } from "./main.js";
+
+		const dashboard = new LiveDashboard({
+			timestamps: [],
+			sensors: {
+				cpu: { data: [], color: "#2563eb", label: "CPU", main: true },
+				mem: { data: [], color: "#dc2626", label: "Memory" },
+				batt: { data: [], color: "#16a34a", label: "Battery" }
+			},
+			interval: 500,
+			capture: async () => {
+				return (await fetch("/data")).json();
+			}
+		});
+		dashboard.createGraphView(document.getElementById("dashboard"));
+		dashboard.loop();
+	</script>
+</body>
+</html>
